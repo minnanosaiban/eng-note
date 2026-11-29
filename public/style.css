@@ -47,6 +47,10 @@ textarea{width:100%;resize:vertical}
 .pickmenu{position:sticky;top:52px;z-index:4;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 10px}
 .pickmenu select,.pickmenu button{font-size:14px;padding:6px 8px}
 .pickshow{display:contents}
+/* ボタンと選択欄の高さをそろえる(2行目・固定メニュー) */
+#tab-pick .card>.row.wrap button,#tab-pick .card>.row.wrap select{box-sizing:border-box;height:36px;padding-top:0;padding-bottom:0;font-size:14px}
+.pickmenu button,.pickmenu select{box-sizing:border-box;height:34px;padding-top:0;padding-bottom:0;line-height:1}
+.pickmenu .lbl{align-items:center}
 #pickList .slsep{color:var(--sub)}
 #pickList .row-i.now{outline:2px solid var(--pri);outline-offset:-2px;border-radius:8px}
 .pickgrid{--c:122px;display:grid;grid-template-columns:repeat(5,var(--c)) minmax(0,1fr);gap:8px;align-items:start;font-size:14px}
