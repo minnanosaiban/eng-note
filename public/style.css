@@ -47,8 +47,6 @@ textarea{width:100%;resize:vertical}
 .pickmenu{position:sticky;top:52px;z-index:4;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:8px 10px}
 .pickmenu select,.pickmenu button{font-size:14px;padding:6px 8px}
 .pickshow{display:contents}
-/* ボタンと選択欄の高さをそろえる(2行目・固定メニュー) */
-#tab-pick .card>.row.wrap button,#tab-pick .card>.row.wrap select{box-sizing:border-box;height:36px;padding-top:0;padding-bottom:0;font-size:14px}
 .pickmenu button,.pickmenu select{box-sizing:border-box;height:34px;padding-top:0;padding-bottom:0;line-height:1}
 .pickmenu .lbl{align-items:center}
 #pickList .slsep{color:var(--sub)}
@@ -62,7 +60,7 @@ textarea{width:100%;resize:vertical}
 .msel summary::-webkit-details-marker{display:none}
 .msel .menu{position:absolute;z-index:20;top:100%;left:0;margin-top:2px;min-width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:4px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .msel .menu label{display:flex;align-items:center;gap:6px;padding:5px 8px;white-space:nowrap;cursor:pointer}
-.pickgrid .lbl,.pickgrid .srch{grid-column:span 2}
+.pickgrid .lbl{grid-column:span 2}
 .pickgrid .srch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding-left:10px}
 .pickgrid .srch span{color:var(--sub);border-right:1px solid var(--line);padding-right:8px}
 .pickgrid .srch input{flex:1;min-width:0;border:0;background:none;border-radius:0}

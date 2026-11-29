@@ -17,9 +17,6 @@
   const download = (name, text, type = "text/plain;charset=utf-8") => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) };
   const readFile = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsText(f) });
   const rowOf = text => rows.find(r => r.text.toLowerCase() === String(text).toLowerCase());
-  // 解説(文構造・文法の解説・TOEIC・単語・IU・4択など)が足りないもの
-  const needsAI = r => !r.ja || !r.slash || !r.phrases || !r.words || !r.iu || !(r.vocab && r.vocab.length) || !r.quiz || !(r.syntax && r.syntax.length)
-    || !(r.elements && r.elements.length) || !r.pattern || !(r.grammar && r.grammar.length) || !r.toeic;
 
   // ---------- 取り込み ----------
   // 同じ英文があれば、足りないものだけ足す。なければ追加(外から来た値は Clean.sentence で検査して作り直す)
