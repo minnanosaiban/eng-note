@@ -144,7 +144,7 @@
     const gt = pickOn("g:") ? gAll.filter(x => x.k !== "自他" && pickOn("g:" + x.k)) : [];
     const gtag = x => `<span class="tag gm" title="${x.k}">${esc(x.t + (x.w ? " " + x.w : ""))}</span>${Clean.gjaOf(x) ? `<span class="gja">${esc(Clean.gjaOf(x))}</span>` : ""}`,
       gHead = x => x.k === "文型" || x.k === "文の種類"; // 文型 → 文の種類 → 態・時制・相 → ほかの文法 の順
-    const tags = `${gt.filter(gHead).map(gtag).join("")}${tt ? `${tnsChip}${r.ja ? `<span class="gja">${esc(jaTail(r.ja))}</span>` : ""}${tt.sub.map(s => `<span class="gja">${esc(s.conj || "")}</span><span class="tag tns">${s.voice}・${s.tns}・${s.asp}</span>${s.ja ? `<span class="gja">${esc(s.ja)}</span>` : ""}`).join("")}` : ""}${gt.filter(x => !gHead(x)).map(gtag).join("")}${prefs.pick.groups ? `${part ? `<span class="tag">${part}</span>` : ""}${r.level ? `<span class="tag">${r.level}</span>` : ""}${r.label ? `<span class="tag">ラベル ${r.label}</span>` : ""}` : ""}${needsAI(r) ? '<span class="tag noexpl" title="解説(文構造・文法・TOEIC・単語など)がまだ足りません">解説なし</span>' : ""}${prefs.pick.groups ? (r.groups || []).map(g => `<span class="tag">${esc(g)}</span>`).join("") : ""}`;
+    const tags = `${gt.filter(gHead).map(gtag).join("")}${tt ? `${tnsChip}${r.ja ? `<span class="gja">${esc(jaTail(r.ja))}</span>` : ""}${tt.sub.map(s => `<span class="gja">${esc(s.conj || "")}</span><span class="tag tns">${s.voice}・${s.tns}・${s.asp}</span>${s.ja ? `<span class="gja">${esc(s.ja)}</span>` : ""}`).join("")}` : ""}${gt.filter(x => !gHead(x)).map(gtag).join("")}${prefs.pick.groups ? `${part ? `<span class="tag">${part}</span>` : ""}${r.level ? `<span class="tag">${r.level}</span>` : ""}${r.label ? `<span class="tag">ラベル ${r.label}</span>` : ""}` : ""}${prefs.pick.groups ? (r.groups || []).map(g => `<span class="tag">${esc(g)}</span>`).join("") : ""}`;
     const body = `${prefs.slashMain && r.slash && r.slash.length ? r.slash.map(x => esc(x.en)).join(' <span class="slsep">/</span> ') : esc(r.text)}${elsOn ? `<div class="elsrow">${elsInner(r.elements, vOn ? tnsChip : "")}</div>` : ""}<div class="m jx"${jaShow.has(r.id) ? "" : " hidden"}>${jaText(r)}${jaEdit(r)}</div>`;
     const spd = v => `<button type="button" class="sm from spd" data-from="${r.id}" data-rate="${v}" title="${v} の速さで、ここから順に聞く(聞いている間は、もう一度押すと止める)" aria-label="${v} の速さで、ここから順に聞く。聞いている間は止める">${v}</button>`;
     return `<label class="row-i"><span class="chk"><input type="checkbox" data-id="${r.id}" hidden>${spd("1.0")}${spd("0.8")}${spd("0.5")}</span><span class="t">${body}<span class="m"><br>${tags}</span></span><span class="side">${r.elements && r.elements.length ? `<button type="button" class="jt els" data-els="${r.id}" aria-pressed="${elsShow.has(r.id)}" title="S V O C M の区切りを、表示・非表示" aria-label="S V O C M の区切りを、表示・非表示">文</button>` : ""}<button type="button" class="jt" data-ja="${r.id}" title="和訳の表示・非表示" aria-label="和訳の表示・非表示">訳</button>${noteBtn(r)}</span></label>`;
@@ -163,7 +163,6 @@
     pickInfo(list.length);
   }
   function pickInfo(shown) {
-    $("#explInfo").textContent = `解説なし ${rows.filter(needsAI).length} 文`;
     $("#pickInfo").textContent = `表示 ${shown ?? filtered().length} 件 / 全 ${rows.length} 件`;
     $("#btnDelSel").disabled = selIds.size === 0;
     const t = selIds.size ? `表示中の ${selIds.size} 件を削除` : "表示中のものを削除"; $("#btnDelSel").title = t; $("#btnDelSel").setAttribute("aria-label", t);
