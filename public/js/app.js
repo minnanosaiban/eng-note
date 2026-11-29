@@ -97,11 +97,10 @@
     shuf = new Map(ids.map((id, i) => [id, i]));
   };
   function filtered() {
-    const q = $("#fq").value.trim().toLowerCase(), g = $("#fgroup").value, lb = $("#flabel").value ? [$("#flabel").value] : [], fx = $("#fexpl").value;
+    const q = $("#fq").value.trim().toLowerCase(), g = $("#fgroup").value, lb = $("#flabel").value ? [$("#flabel").value] : [];
     const out = rows.filter(r =>
       (!q || r.text.toLowerCase().includes(q) || (r.ja || "").includes(q)) &&
       (!lb.length || lb.some(l => (l === "none" ? !r.label : String(r.label) === l))) &&
-      (!fx || (fx === "no") === !!needsAI(r)) &&
       inGroup(r, g));
     return shuf ? out.sort((a, b) => (shuf.get(a.id) ?? 1e9) - (shuf.get(b.id) ?? 1e9)) : out;
   }
@@ -170,7 +169,7 @@
   function renderInfo() { const e = $("#regInfo"); if (e) e.textContent = `英文 ${rows.length} 文・解説 ${notes.length} 件が登録されています。` }
   $("#pickOff").onclick = () => { document.querySelectorAll("#pickShow button[data-p]").forEach(x => { prefs.pick[x.dataset.p] = false }); savePrefs(); renderPick() }; // 文型〜比較の表示を、すべて外す
   $("#pickMenu").addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (b) { prefs.pick[b.dataset.p] = !pickOn(b.dataset.p); savePrefs(); renderPick() } });
-  ["#fq", "#fgroup", "#flabel", "#fexpl"].forEach(s => { $(s).addEventListener("input", renderPick); $(s).addEventListener("input", () => stopAudio()) });
+  ["#fq", "#fgroup", "#flabel"].forEach(s => { $(s).addEventListener("input", renderPick); $(s).addEventListener("input", () => stopAudio()) });
   $("#btnSlashPick").onclick = () => { prefs.slashMain = !prefs.slashMain; savePrefs(); renderPick() };
   // シャッフル: 押すたびに並べ直す。「元の順」で戻す。聞いている途中なら、止めてから並べ直す
   $("#btnShuffle").onclick = () => { stopAudio(); shuffleOrder(); renderPick(); window.scrollTo({ top: 0 }) };
